@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  * {
+    border-color: theme("colors.border.DEFAULT");
+  }
+
+  html {
+    background-color: theme("colors.bg.base");
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: theme("fontFamily.sans");
+    background-color: theme("colors.bg.base");
+    color: theme("colors.text.primary");
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: theme("colors.text.primary");
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme("colors.bg.base");
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme("colors.border.strong");
+    border-radius: 6px;
+    border: 2px solid theme("colors.bg.base");
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.text.muted");
+  }
+
+  ::selection {
+    background: rgba(15, 58, 63, 0.15);
+    color: theme("colors.text.primary");
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: theme("boxShadow.focus");
+    border-radius: 6px;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* ============================================================
+   Components
+   ============================================================ */
+@layer components {
+  /* ---------- Surfaces ---------- */
+ .card {
+  @apply bg-bg-surface border rounded-lg;
+  border-color: #e2ddce;
+  box-shadow:
+    0 1px 2px rgba(20, 22, 26, 0.04),
+    0 4px 12px -2px rgba(20, 22, 26, 0.06);
+}
+
+  .card-elevated {
+    @apply bg-bg-surface border border-border rounded-lg;
+    box-shadow: theme("boxShadow.elevated");
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 text-sm font-medium rounded-md
+           transition-all duration-200
+           focus-visible:outline-none
+           disabled:opacity-40 disabled:cursor-not-allowed
+           whitespace-nowrap;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-hover
+           active:translate-y-px;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 20px -8px rgba(15, 58, 63, 0.45);
+  }
+
+  .btn-secondary {
+    @apply bg-bg-surface text-text-primary border border-border
+           hover:bg-bg-muted hover:border-border-strong
+           active:translate-y-px;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary hover:text-text-primary
+           hover:bg-bg-muted;
+  }
+
+  .btn-sm { @apply px-3 py-1.5 text-[13px]; }
+  .btn-lg { @apply px-5 py-2.5 text-[15px]; }
+
+  /* Arrow that shifts on hover — wrap arrow icon in span.btn-arrow */
+  .btn-arrow {
+    @apply transition-transform duration-200;
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(2px);
+  }
+
+  /* ---------- Form ---------- */
+  .input {
+    @apply w-full bg-bg-surface border border-border rounded-md
+           px-3 py-2 text-sm text-text-primary
+           placeholder:text-text-faint
+           focus:border-accent focus:outline-none
+           transition-colors duration-150;
+  }
+
+  .label {
+    @apply block text-[13px] font-medium text-text-primary mb-1.5;
+  }
+
+  /* ---------- Typography ---------- */
+  .eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-[0.14em]
+           text-text-muted;
+  }
+
+  .display {
+    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold
+           tracking-tight leading-[1.02] text-text-primary;
+  }
+
+  .heading-1 {
+    @apply text-3xl sm:text-4xl font-semibold tracking-tight
+           leading-tight text-text-primary;
+  }
+
+  .heading-2 {
+    @apply text-2xl sm:text-3xl font-semibold tracking-tight
+           leading-tight text-text-primary;
+  }
+
+  .heading-3 {
+    @apply text-xl font-semibold tracking-tight text-text-primary;
+  }
+
+  .lede {
+    @apply text-lg text-text-secondary leading-relaxed;
+  }
+
+  .body {
+    @apply text-[15px] text-text-secondary leading-relaxed;
+  }
+
+  /* ---------- Badges ---------- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5
+           rounded-full text-2xs font-medium border;
+  }
+  .badge-neutral    { @apply bg-neutral-subtle text-neutral-text border-neutral-border; }
+  .badge-genuine    { @apply bg-genuine-subtle text-genuine-text border-genuine-border; }
+  .badge-suspicious { @apply bg-suspicious-subtle text-suspicious-text border-suspicious-border; }
+
+  /* ---------- Layout ---------- */
+  .container-content {
+    @apply max-w-content mx-auto px-6;
+  }
+
+  .divider {
+    @apply border-t border-border;
+  }
+
+  /* ---------- Section bands (colored backgrounds) ---------- */
+  .band-cream  { @apply bg-bg-base; }
+  .band-surface { @apply bg-bg-surface; }
+  .band-sage   { @apply bg-bg-sage; }
+  .band-olive  { @apply bg-bg-olive; }
+  .band-dark   { @apply bg-accent text-white; }
+
+  /* ---------- Numeric ---------- */
+  .metric {
+    @apply font-mono tabular-nums text-text-primary;
+  }
+
+  .metric-label {
+    @apply text-2xs font-medium uppercase tracking-wider text-text-muted;
+  }
+
+
+  /* ---------- Hero band helpers ---------- */
+.hero-eyebrow {
+  @apply text-2xs font-semibold uppercase tracking-[0.18em]
+         text-white/70;
+}
+
+.hero-display {
+  @apply text-4xl sm:text-5xl md:text-6xl font-semibold
+         tracking-tight leading-[1.05] text-white;
+}
+
+.hero-lede {
+  @apply text-lg text-white/80 leading-relaxed;
+}
+
+.btn-on-dark {
+  @apply inline-flex items-center justify-center gap-2
+         px-5 py-2.5 text-sm font-medium rounded-full
+         bg-white text-accent
+         hover:bg-white/95
+         transition-colors duration-150;
+}
+
+.btn-on-dark-ghost {
+  @apply inline-flex items-center justify-center gap-2
+         px-5 py-2.5 text-sm font-medium rounded-full
+         border border-white/25 text-white
+         hover:bg-white/10
+         transition-colors duration-150;
+}
+
+/* Pill CTA — used across the site */
+.btn-pill {
+  @apply rounded-full;
+}
+
+/* ---------- Icon badge ---------- */
+.icon-badge {
+  @apply w-10 h-10 rounded-lg flex items-center justify-center
+         bg-accent-subtle text-accent
+         border border-accent/10;
+}
+
+.icon-badge-coral {
+  @apply w-10 h-10 rounded-lg flex items-center justify-center
+         bg-coral-subtle text-coral-text
+         border border-coral-border;
+}
+
+/* ---------- Step number ---------- */
+.step-num {
+  @apply font-mono text-[11px] font-semibold text-text-muted
+         tracking-widest;
+}
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty; }
+}
