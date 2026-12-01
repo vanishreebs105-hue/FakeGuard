@@ -1,10 +1,43 @@
-# 🛡️ FakeGuard
+<div align="center">
 
-*Quantum-Inspired Machine Learning for Fake Instagram Account Detection*
+<h1>🛡️ FakeGuard</h1>
 
-[![Live Demo](https://img.shields.io/badge/🚀_Try_FakeGuard-Live_Demo-2EA44F?style=for-the-badge)](https://fakeguard-frontend-23rz.onrender.com)
+<h3>Quantum-Inspired Machine Learning for Instagram Fake Account Detection</h3>
 
-Experience real-time ML predictions directly in your browser. No installation required.
+<p>
+Intelligent Detection • Account Analysis • Explainable AI
+</p>
+
+<img src="https://img.shields.io/badge/Deployment-Live-success?style=flat-square" alt="Live Deployment">
+
+<br><br>
+
+<a href="https://fakeguard-frontend-23rz.onrender.com">
+  <img src="https://img.shields.io/badge/🚀_TRY_FAKEGUARD-LIVE_DEMO-0F766E?style=for-the-badge" width="380" alt="Try FakeGuard Live">
+</a>
+
+<h3>Experience FakeGuard directly in your browser</h3>
+
+<p>No Installation Required | Cloud-Hosted Application</p>
+
+<a href="https://fakeguard-fj8i.onrender.com/docs">
+  <img src="https://img.shields.io/badge/Explore-Backend_API-2563EB?style=for-the-badge&logo=fastapi&logoColor=white" alt="Backend API">
+</a>
+
+<br><br>
+
+<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white">
+<img src="https://img.shields.io/badge/XGBoost-ML-orange?style=flat-square">
+<img src="https://img.shields.io/badge/Render-Deployed-46E3B7?style=flat-square&logo=render">
+
+<p><sub>Note: The first request may take longer while the cloud backend wakes up.</sub></p>
+
+</div>
+
+---
 
 ## Quantum-Inspired Machine Learning Based Instagram Fake Account Detection
 
