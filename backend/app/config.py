@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     app_version: str = "1.0.0"
     database_url: str = "sqlite:///./predictions.db"
     model_dir: str = "ml/saved_model"
-    cors_origins: str = "http://localhost:5173,http://localhost:3000"
+    cors_origins: str = "http://localhost:5173,http://localhost:3000,https://fakeguard-frontend-23rz.onrender.com"
     jwt_secret: str = "fallback-secret-change-me"
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 1440
