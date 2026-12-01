@@ -1,4 +1,8 @@
-# FakeGuard
+## 🚀 Try FakeGuard Live
+
+[Launch FakeGuard Application](https://fakeguard-frontend-23rz.onrender.com)
+
+[Explore Backend API](https://fakeguard-fj8i.onrender.com/docs)# FakeGuard
 
 ## Quantum-Inspired Machine Learning Based Instagram Fake Account Detection
 
