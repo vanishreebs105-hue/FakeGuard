@@ -1,3 +1,5 @@
+
+
 """
 Email service — sends OTP codes via Gmail SMTP using Python's built-in smtplib.
 No external email dependencies — avoids version conflicts.
@@ -9,6 +11,9 @@ from email.mime.multipart import MIMEMultipart
 from email.utils import formataddr
 
 from app.config import settings
+import os
+import json
+import urllib.request
 
 
 def _build_html_body(otp: str, purpose: str) -> str:
@@ -55,25 +60,35 @@ def _build_html_body(otp: str, purpose: str) -> str:
     """
 
 
-def send_otp_email(to_email: str, otp: str, purpose: str = "verify your account") -> None:
-    """
-    Send a 6-digit OTP code via Gmail SMTP.
-    Synchronous function — FastAPI runs this in a background thread.
-    """
-    # Gmail requires the App Password WITHOUT spaces
-    app_password = settings.mail_password.replace(" ", "")
+def send_otp_email(
+    to_email: str,
+    otp: str,
+    purpose: str = "verify your account"
+) -> None:
 
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = "FakeGuard — Your verification code"
-    msg["From"] = formataddr((settings.mail_from_name, settings.mail_from))
-    msg["To"] = to_email
+    api_key = os.environ["BREVO_API_KEY"]
+    sender_email = os.environ["BREVO_SENDER_EMAIL"]
 
-    html_body = _build_html_body(otp, purpose)
-    msg.attach(MIMEText(html_body, "html"))
+    payload = {
+        "sender": {
+            "name": "FakeGuard Team",
+            "email": sender_email
+        },
+        "to": [{"email": to_email}],
+        "subject": "FakeGuard — Your verification code",
+        "htmlContent": _build_html_body(otp, purpose)
+    }
 
-    context = ssl.create_default_context()
+    request = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        method="POST"
+    )
 
-    with smtplib.SMTP(settings.mail_server, settings.mail_port, timeout=20) as server:
-        server.starttls(context=context)
-        server.login(settings.mail_username, app_password)
-        server.sendmail(settings.mail_from, [to_email], msg.as_string())
+    with urllib.request.urlopen(request, timeout=20):
+        pass
