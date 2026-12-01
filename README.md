@@ -1,8 +1,10 @@
-## 🚀 Try FakeGuard Live
+# 🛡️ FakeGuard
 
-[Launch FakeGuard Application](https://fakeguard-frontend-23rz.onrender.com)
+*Quantum-Inspired Machine Learning for Fake Instagram Account Detection*
 
-[Explore Backend API](https://fakeguard-fj8i.onrender.com/docs)# FakeGuard
+[![Live Demo](https://img.shields.io/badge/🚀_Try_FakeGuard-Live_Demo-2EA44F?style=for-the-badge)](https://fakeguard-frontend-23rz.onrender.com)
+
+Experience real-time ML predictions directly in your browser. No installation required.
 
 ## Quantum-Inspired Machine Learning Based Instagram Fake Account Detection
 
