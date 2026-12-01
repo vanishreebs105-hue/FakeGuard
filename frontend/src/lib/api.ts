@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = "https://fakeguard-fj8i.onrender.com";
 
 export const api = axios.create({
   baseURL: BASE_URL,

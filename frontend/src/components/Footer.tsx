@@ -75,7 +75,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="http://localhost:8000/docs"
+                  href="https://fakeguard-fj8i.onrender.com"
                   target="_blank"
                   rel="noreferrer"
                   className="text-text-secondary hover:text-text-primary transition-colors"

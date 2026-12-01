@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = "https://fakeguard-fj8i.onrender.com";
 const TOKEN_KEY = "fakeguard_token";
 const USER_KEY = "fakeguard_user";
 
